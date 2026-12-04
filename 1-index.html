@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدارة المركز</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e3a5f;--navy2:#16304f;--bg:#f4f6f8;--card:#fff;--ink:#1a2330;--muted:#6b7686;--line:#e3e8ee;--green:#15803d;--red:#b91c1c;--amber:#b45309;--blue:#1d4ed8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-family:'Cairo',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+.appbar{background:var(--navy);color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-top,0px));position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.appbar .cname{font-weight:800;font-size:18px}
+.appbar .csub{font-size:12px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px 14px 92px}
+nav.tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabbar a{flex:1;text-align:center;padding:8px 2px 6px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:700}
+nav.tabbar a.on{color:var(--navy)}
+nav.tabbar .ic{display:block;font-size:20px;line-height:1.2}
+.grid{display:grid;gap:10px}
+.grid.c2{grid-template-columns:1fr 1fr}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .v{font-size:21px;font-weight:800;color:var(--navy)}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600}
+.stat.warn .v{color:var(--red)}
+.stat.ok .v{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card.tap{cursor:pointer}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+h2.sec{font-size:15px;font-weight:800;margin:18px 2px 8px;color:var(--navy)}
+.muted{color:var(--muted);font-size:13px}
+.sm{font-size:12.5px}
+b.t{font-weight:800}
+.chip{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.chip.waiting{background:#fef3c7;color:#92400e}
+.chip.progress{background:#dbeafe;color:#1e40af}
+.chip.ready{background:#d1fae5;color:#065f46}
+.chip.done{background:#e5e7eb;color:#374151}
+.chip.unpaid{background:#fee2e2;color:#991b1b}
+.chip.paid{background:#d1fae5;color:#065f46}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.btn.green{background:var(--green);color:#fff}
+.btn.block{display:block;width:100%}
+.btn.sm{padding:6px 12px;font-size:13px}
+.fab{display:block;width:100%;margin:6px 0 14px}
+label.f{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input.in,select.in,textarea.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+textarea.in{min-height:64px;resize:vertical}
+.lrow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.lrow .in{flex:1}
+.lrow .num{max-width:92px}
+.lrow .qty{max-width:64px}
+.xbtn{border:0;background:#f1f5f9;color:var(--red);border-radius:8px;width:34px;height:38px;font-size:16px;cursor:pointer;flex:none}
+.addl{border:1px dashed #b6c2d0;background:#f8fafc;color:var(--navy);border-radius:10px;padding:7px;width:100%;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:16px;border-top:2px solid var(--navy);padding-top:8px;margin-top:8px}
+table.lines{width:100%;border-collapse:collapse;font-size:13.5px}
+table.lines th{text-align:right;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:4px 2px}
+table.lines td{padding:6px 2px;border-bottom:1px solid #eef1f5}
+.numcell{text-align:left;white-space:nowrap}
+.divider{height:1px;background:var(--line);margin:10px 0}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.search{margin-bottom:10px}
+.banner{background:#fff8e6;border:1px solid #f0dfa8;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+/* invoice print */
+.inv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px}
+.inv .head{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:10px}
+.inv .head .n{font-size:19px;font-weight:800;color:var(--navy)}
+.kv{display:flex;justify-content:space-between;font-size:13.5px;padding:2px 0}
+@media print{
+ body{background:#fff}
+ .appbar,nav.tabbar,.noprint{display:none!important}
+ main{padding:0;max-width:none}
+ .inv{border:0;border-radius:0}
+ .card{border:0}
+}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="cname" id="hName"></div><div class="csub" id="hSub"></div></header>
+<main id="app"></main>
+<nav class="tabbar" id="tabs">
+<a href="#/" data-r="home"><span class="ic">🏠</span>الرئيسية</a>
+<a href="#/customers" data-r="customers"><span class="ic">👥</span>العملاء</a>
+<a href="#/jobs" data-r="jobs"><span class="ic">🔧</span>كروت الشغل</a>
+<a href="#/invoices" data-r="invoices"><span class="ic">🧾</span>الفواتير</a>
+<a href="#/settings" data-r="settings"><span class="ic">⚙️</span>الإعدادات</a>
+</nav>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
