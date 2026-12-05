@@ -8,7 +8,7 @@ customers:[
 {id:"c3",name:"شريف مصطفى",phone:"01098765432",cars:[{id:"v3",model:"نيسان صني",year:"2018",plate:"3214 ص م ن"}]},
 {id:"c4",name:"سارة محمود",phone:"01123456789",cars:[{id:"v4",model:"كيا سيراتو",year:"2020",plate:"6543 ك س ر"}]},
 {id:"c5",name:"محسن عبد الحميد",phone:"01145678901",cars:[{id:"v5",model:"شيفروليه لانوس",year:"2015",plate:"9856 ل ن س"}]},
-{id:"c6",name:"شركة النيل للنقل",phone:"01055512345",cars:[{id:"v6",model:"سكودا أوكتافيا",year:"2022",plate:"1478 س ك ط"},{id:"v7",model:"شيفروليه نقل N300",year:"2020",plate:"2580 ن ق ل"}]}
+{id:"c6",name:"شركة الأمل للنقل",phone:"01055512345",cars:[{id:"v6",model:"سكودا أوكتافيا",year:"2022",plate:"1478 س ك ط"},{id:"v7",model:"شيفروليه نقل N300",year:"2020",plate:"2580 ن ق ل"}]}
 ],
 jobs:[
 {id:"j1",num:"JC-1021",cust:"c1",car:"v1",date:"2026-12-01",due:"2026-12-01",status:"done",
