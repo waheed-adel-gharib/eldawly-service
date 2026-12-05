@@ -104,6 +104,7 @@ function vInvoice(id){
  const i=db.invoices.find(x=>x.id===id);if(!i)return go("#/invoices");
  const j=invJob(i),c=cust(j.cust),s=db.settings;
  let h='<div class="inv"><div class="head"><div class="n">'+esc(s.name)+'</div><div class="muted sm">'+esc(s.address)+(s.phones.length?' • '+s.phones.map(esc).join(' - '):'')+'</div></div>';
+ h+='<div class="demoprint">بيانات تجريبية — للعرض فقط</div>';
  h+='<div class="kv"><span class="muted">رقم الفاتورة</span><b>'+esc(i.num)+'</b></div>';
  h+='<div class="kv"><span class="muted">التاريخ</span><b>'+fdate(i.date)+'</b></div>';
  h+='<div class="kv"><span class="muted">كارت الشغل</span><b>'+j.num+'</b></div>';

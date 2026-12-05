@@ -74,11 +74,13 @@ table.lines td{padding:6px 2px;border-bottom:1px solid #eef1f5}
 .avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
 .search{margin-bottom:10px}
+.demo{margin-top:8px;background:#fde68a;color:#78350f;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:800;text-align:center;letter-spacing:0}
 .banner{background:#fff8e6;border:1px solid #f0dfa8;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px}
 /* invoice print */
 .inv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px}
 .inv .head{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:10px}
 .inv .head .n{font-size:19px;font-weight:800;color:var(--navy)}
+.demoprint{text-align:center;font-size:12px;font-weight:800;color:#78350f;background:#fde68a;border-radius:6px;padding:3px 8px;margin:0 0 10px}
 .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:2px 0}
 @media print{
  body{background:#fff}
@@ -90,7 +92,7 @@ table.lines td{padding:6px 2px;border-bottom:1px solid #eef1f5}
 </style>
 </head>
 <body>
-<header class="appbar"><div class="cname" id="hName"></div><div class="csub" id="hSub"></div></header>
+<header class="appbar"><div class="cname" id="hName"></div><div class="csub" id="hSub"></div><div class="demo">بيانات تجريبية — للعرض فقط</div></header>
 <main id="app"></main>
 <nav class="tabbar" id="tabs">
 <a href="#/" data-r="home"><span class="ic">🏠</span>الرئيسية</a>
